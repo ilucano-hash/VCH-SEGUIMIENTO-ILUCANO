@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>ILUCANO Portal VCH</title>
+  <style>
+    body { font-family: Arial; background:#f4f6f9; text-align:center; }
+    .container { background:white; padding:20px; margin:40px auto; width:90%; max-width:600px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1);} 
+    h1 { color:#2c3e50; }
+    button { background:#2e86de; color:white; border:none; padding:10px 20px; margin:10px; border-radius:5px; cursor:pointer; }
+    textarea { width:100%; height:200px; margin-top:10px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>ILUCANO Portal VCH</h1>
+  <p>Sube tu planeación y recibe retroalimentación con enfoque NEM</p>
+
+  <input type="file" id="fileInput"><br>
+  <button onclick="analizar()">Analizar con ILUCANO IA</button>
+
+  <textarea id="resultado" placeholder="Aquí aparecerá la retroalimentación..."></textarea><br>
+
+  <button onclick="descargar()">Descargar Retroalimentación</button>
+</div>
+
+<script>
+function analizar(){
+  let texto = "RETROALIMENTACIÓN NEM:\n\n" +
+  "✔ Fortalezas:\n- La planeación muestra intención pedagógica.\n\n" +
+  "⚠ Áreas de mejora:\n- Integrar más actividades comunitarias.\n\n" +
+  "💡 Sugerencias:\n- Vincular campos formativos y ejes articuladores.\n\n" +
+  "📊 Nivel NEM: Medio";
+
+  document.getElementById('resultado').value = texto;
+}
+
+function descargar(){
+  let contenido = document.getElementById('resultado').value;
+  let blob = new Blob([contenido], { type: 'text/plain' });
+  let a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'retroalimentacion.txt';
+  a.click();
+}
+</script>
+
+</body>
+</html>
